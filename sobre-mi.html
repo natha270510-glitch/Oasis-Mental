@@ -1,0 +1,99 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mí - Oasis Mental</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   
+    <header>
+        <nav class="navbar">
+            <div class="logo">Supernova Code</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobre-mi.html" class="active">Sobre mí</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  
+    <section class="banner">
+        <h1>Sobre mí</h1>
+        <p>Conoce quién está detrás de Oasis Mental</p>
+    </section>
+
+  
+    <main class="contenedor">
+        <div class="col-izquierda">
+            <h2>Mi historia</h2>
+            <p> Oasis Mental nació de la necesidad de encontrar un respiro en medio del caos diario. 
+        Siempre he creído que todos merecemos un lugar donde la mente pueda descansar, 
+        reconectar con la calma y recordarnos que no estamos solos en lo que sentimos. 
+        <br><br>
+        Este espacio fue creado con amor y empatía, con la intención de acompañar a quienes <br>
+        buscan serenidad, motivación o simplemente un momento de paz. Cada rincón de esta <br>
+        página refleja el deseo de brindar esperanza y bienestar emocional a través de la tecnología y la creatividad. <br>
+                Soy una persona que piensa que la salud mental es muy importante. <br>
+                El objetivo de crear este espacio es brindar un lugar seguro, tranquilo y motivador <br>
+                para cualquier persona que lo necesite. <br>
+            </p>
+        </div>
+
+        <div class="col-derecha">
+            <div class="info-desplegable">
+                <h2>Conoce más sobre Oasis Mental</h2>
+
+                <div class="accordion">
+                    <button class="accordion-btn"> Misión</button>
+                    <div class="accordion-content">
+                        <p>
+                            Brindar un espacio digital seguro y acogedor donde las personas puedan
+                            encontrar calma, inspiración y recursos para cuidar su salud mental.
+                            A través de experiencias interactivas, reflexiones y herramientas de
+                            bienestar, Oasis Mental busca fomentar el equilibrio emocional, la
+                            empatía y la conexión personal en cada visitante.
+                        </p>
+                    </div>
+
+                    <button class="accordion-btn"> Visión</button>
+                    <div class="accordion-content">
+                        <p>
+                            Ser una plataforma referente en el bienestar emocional digital,
+                            reconocida por promover la paz interior, la autoexpresión y la salud
+                            mental desde un enfoque accesible, humano y creativo. Queremos que
+                            Oasis Mental se convierta en un refugio virtual donde cada usuario
+                            encuentre serenidad y motivación para cuidar de sí mismo y de los demás.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <section class="destacado">
+        <h2>Un espacio para todos</h2>
+        <p>Oasis Mental está pensado para que cualquier persona pueda sentirse bien, sin importar dónde esté.</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Supernova Code - Oasis Mental</p>
+    </footer>
+
+    <script>
+        // Acordeón (pestañas desplegables)
+        const botones = document.querySelectorAll(".accordion-btn");
+
+        botones.forEach(boton => {
+            boton.addEventListener("click", () => {
+                const contenido = boton.nextElementSibling;
+                contenido.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>

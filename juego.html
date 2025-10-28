@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jardín de Paz 🌷</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    background: #a6d9a6;
+  }
+
+  h1 {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    text-align: center;
+    color: #3a2b57;
+    z-index: 10;
+    text-shadow: 0 0 5px #fff;
+  }
+
+ 
+  #juego {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  background: url('imagenes-juego/jardin-pixel.jpg') center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+  #menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffffd9;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px #6c7dac;
+  }
+
+  .personaje-btn {
+    background-color: #7e91e8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .personaje-btn img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    image-rendering: pixelated;
+  }
+
+  .personaje-btn:hover {
+    background-color: #4c5072;
+  }
+
+  #personaje {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    transition: transform 0.1s;
+    z-index: 5;
+  }
+
+  #personaje img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  .flor {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background-image: url('imagenes-juego/flor-pixel.png');
+  background-size: cover;
+  animation: crecer 1s ease-out;
+  image-rendering: pixelated;
+}
+
+  @keyframes crecer {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .agua {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url('https://i.imgur.com/fGZTUL2.png');
+    background-size: cover;
+    opacity: 0.8;
+    animation: caer 1s linear;
+    image-rendering: pixelated;
+  }
+
+  @keyframes caer {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0; }
+  }
+
+  #volver, #musica-btn, #regar-btn, #plantar-btn {
+    position: absolute;
+    z-index: 10;
+    background-color: #a77ee8;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 0 8px #0003;
+    transition: background 0.3s;
+  }
+
+  #volver { top: 10px; left: 10px; }
+  #musica-btn { top: 10px; right: 10px; }
+  #plantar-btn { bottom: 20px; left: 35%; transform: translateX(-50%); }
+  #regar-btn { bottom: 20px; right: 35%; transform: translateX(50%); }
+
+  #volver:hover, #musica-btn:hover, #plantar-btn:hover, #regar-btn:hover {
+    background-color: #8e67d6;
+  }
+
+  #mensaje {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #3a2b57;
+    display: none;
+    box-shadow: 0 0 10px #a77ee8;
+  }
+</style>
+</head>
+<body>
+<h1>Jardín de Paz 🌷</h1>
+
+<!-- Menú -->
+<div id="menu">
+  <p>Elige tu personaje:</p>
+  <button class="personaje-btn" onclick="iniciarJuego('imagenes-juego/Mimi.png')">
+    <img src="imagenes-juego/Mimi.png" alt="Mimi">
+  </button>
+  <button class="personaje-btn" onclick="iniciarJuego('imagenes-juego/Jake.png')">
+    <img src="imagenes-juego/Jake.png" alt="Jake">
+  </button>
+  <button class="personaje-btn" onclick="iniciarJuego('imagenes-juego/Lily.png')">
+    <img src="imagenes-juego/Lily.png" alt="Lily">
+  </button>
+</div>
+
+<!-- Juego -->
+<div id="juego">
+  <button id="volver" onclick="volverMenu()">⬅️ Volver</button>
+  <button id="musica-btn" onclick="toggleMusica()">🔈 Música</button>
+  <button id="plantar-btn" onclick="plantarFlor()">🌸 Plantar</button>
+  <button id="regar-btn" onclick="regarPlantas()">💧 Regar</button>
+
+  <div id="personaje"><img id="imgPersonaje" src="" alt="personaje"></div>
+  <div id="mensaje"></div>
+</div>
+
+<!-- Sonidos -->
+<audio id="sonidoLluvia" loop>
+  <source src="audio/Dark_Rainy_Night(ambience).ogg" type="audio/ogg">
+</audio>
+<audio id="sonidoRegar">
+  <source src="audio/water drops (mp3cut.net).mp3" type="audio/mp3">
+</audio>
+<audio id="sonidoPlantar">
+  <source src="audio/plantar.mp3" type="audio/mp3">
+</audio>
+
+<script>
+  const menu = document.getElementById("menu");
+  const juego = document.getElementById("juego");
+  const personaje = document.getElementById("personaje");
+  const imgPersonaje = document.getElementById("imgPersonaje");
+  const lluvia = document.getElementById("sonidoLluvia");
+  const regar = document.getElementById("sonidoRegar");
+  const plantar = document.getElementById("sonidoPlantar");
+  const mensaje = document.getElementById("mensaje");
+
+  let posX = 300, posY = 300;
+  const velocidad = 10;
+  let musicaActiva = false;
+
+  function iniciarJuego(src) {
+    imgPersonaje.src = src;
+    menu.style.display = "none";
+    juego.style.display = "block";
+    personaje.style.transform = `translate(${posX}px, ${posY}px)`;
+    document.addEventListener("keydown", mover);
+  }
+
+  function volverMenu() {
+    menu.style.display = "block";
+    juego.style.display = "none";
+    lluvia.pause();
+    document.removeEventListener("keydown", mover);
+  }
+
+  function toggleMusica() {
+    if (musicaActiva) {
+      lluvia.pause();
+    } else {
+      lluvia.play().catch(() => alert("Haz clic para permitir el sonido 🌧️"));
+    }
+    musicaActiva = !musicaActiva;
+  }
+
+  function mover(e) {
+    const limiteX = window.innerWidth - 80;
+    const limiteY = window.innerHeight - 100;
+    if (e.key === "ArrowUp" || e.key === "w") posY = Math.max(0, posY - velocidad);
+    if (e.key === "ArrowDown" || e.key === "s") posY = Math.min(limiteY, posY + velocidad);
+    if (e.key === "ArrowLeft" || e.key === "a") posX = Math.max(0, posX - velocidad);
+    if (e.key === "ArrowRight" || e.key === "d") posX = Math.min(limiteX, posX + velocidad);
+    personaje.style.transform = `translate(${posX}px, ${posY}px)`;
+  }
+
+  function plantarFlor() {
+    const flor = document.createElement("div");
+    flor.classList.add("flor");
+    flor.style.left = (posX + 15) + "px";
+    flor.style.top = (posY + 30) + "px";
+    juego.appendChild(flor);
+    plantar.currentTime = 0;
+    plantar.play();
+    mostrarMensaje("🌸 Has plantado una flor 🌸");
+  }
+
+  function regarPlantas() {
+    const agua = document.createElement("div");
+    agua.classList.add("agua");
+    agua.style.left = (posX + 15) + "px";
+    agua.style.top = (posY + 30) + "px";
+    juego.appendChild(agua);
+    regar.currentTime = 0;
+    regar.play();
+    mostrarMensaje("💧 Estás regando tu jardín 💧");
+    setTimeout(() => agua.remove(), 1500);
+  }
+
+  function mostrarMensaje(texto) {
+    mensaje.textContent = texto;
+    mensaje.style.display = "block";
+    setTimeout(() => (mensaje.style.display = "none"), 1500);
+  }
+</script>
+</body>
+</html>
